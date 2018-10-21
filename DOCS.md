@@ -1,6 +1,4 @@
-# DOCS
-
-## ⛏ Anatomy
+# Anatomy
 
 1. Development takes place at ```src/```, while production files are served from ```build/```, created with ```babel```.
 
@@ -8,7 +6,7 @@
 
 3. CLI is executed from ```bin/cli.js```
 
-## ⛏ Development Rules
+# Development Rules
 
 ### Files/Directories
 
@@ -28,7 +26,7 @@
 
 3. A new major release will be triggered by ```semantic-version``` once new features break backward compatibility.
 
-## ⛏ Architecture
+# Architecture
 
 ### Chain Operations
 
@@ -76,7 +74,7 @@ It provides the benefits for future expansion flexibility, while offloading comm
     -t, --time        show the latest 5 modules installed globally
     ```
 
-##  ⛏ Styles
+# Styles
 
 ### UnderstandMyCodeIn5Mins
 
