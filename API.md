@@ -18,7 +18,7 @@ const { npmList } = npmDependencies;
 
 ## npmDependencies()
 
-List module's dependencies.
+Used by `npl` - list module's dependencies.
 
 - With color
 
@@ -55,7 +55,7 @@ async () => {
 
 ## npmRecent()
 
-List recent global installs.
+Used by `npl -t` - list recent global installs.
 
 - With color
 
@@ -79,7 +79,7 @@ npmRecent()
 
 ## npmGlobal()
 
-List global installs.
+Used by `npl -g` - list global installs.
 
 - With color
 
@@ -101,7 +101,7 @@ npmGlobal()
 
 ## npmScripts()
 
-Return a list of scripts.
+Used by `npl -s` - return a list of scripts.
 
 - With color
 
@@ -123,7 +123,7 @@ npmScripts()
 
 ## npmRegistry()
 
-Fetch package dependencies from npm registry.
+Used by `npl module` - fetch package dependencies from npm registry.
 
 - With color
 
