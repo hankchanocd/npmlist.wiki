@@ -1,5 +1,11 @@
 `npl`'s API is made available in Promise, which is also accessible with async/await.
 
+## Install
+
+```bash
+$ npm install @hankchanocd/npmlist
+```
+
 ## Import
 
 Import only what you need. I'm listing all of the available imports here for sheer laziness.
