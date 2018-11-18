@@ -1,4 +1,4 @@
-`npl`'s API is made available in Promise, which is also accessible via async/await.
+`npmlist`'s API is made available in Promise, which is also accessible via async/await.
 
 ## Install
 
@@ -13,10 +13,11 @@ Import only what you need. I'm listing all of the available imports here for she
 ```js
 const {
 	npmDependencies,
-	npmScripts,
+	npmGlobal,
 	npmRegistry,
 	npmRecent,
-	npmGlobal,
+	npmScripts,
+	npmSearch,
 	StringUtil
 } = require("@hankchanocd/npmlist");
 
@@ -27,13 +28,74 @@ const { npmList } = npmDependencies;
 
 ## Features
 
+### npmSearch
+
+> npmSearch(modules: [ module: String ])
+
+Search npm modules on [npms.io](https://npms.io/) with score analysis
+
+***
+
+#### raw()
+
+With ANSI color (For a better visual on terminal)
+
+```js
+const { npmSearch } = require("@hankchanocd/npmlist");
+
+let module = ["express"];
+npmSearch(module)
+	.then(i => i.raw())
+	.then(i => yourFunction)
+	.catch(err => console.log(err));
+
+// 92 express@4.16.4 express framework sinatra web rest restful router app api
+// 91 path-to-regexp@2.4.0 express regexp route routing
+```
+
+#### rawNoColor()
+
+Without ANSI color (Clean text)
+
+```js
+const { npmSearch } = require("@hankchanocd/npmlist");
+
+let module = ["express"];
+npmSearch(module)
+	.then(i => i.rawNoColor())
+	.then(i => yourFunction)
+	.catch(err => console.log(err));
+
+// 92 express@4.16.4 express framework sinatra web rest restful router app api
+// 91 path-to-regexp@2.4.0 express regexp route routing
+```
+
+#### Async/await
+
+  Since Node 8, anything written in Promise can also be written in async/await. Async/await code in the rest of the APIs is very similar to this one, so I won't repeat it.
+
+```js
+async () => {
+	try {
+		let result = await npmSearch().raw();
+		yourFunction(result);
+	} catch (err) {
+		console.log(err);
+	}
+};
+```
+
+&nbsp;
+
 ### npmList
 
 > npmList()
 
-List module's dependencies - used by `npl`
+List module's dependencies - used by `npl -l`
 
-- With ANSI color (A better visual on terminal)
+***
+
+#### raw()
 
 ```js
 npmList()
@@ -46,7 +108,7 @@ npmList()
 // ├── chalk@2.4.1
 ```
 
-- Without ANSI color (Clean text)
+#### rawNoColor()
 
 ```js
 npmList()
@@ -55,22 +117,7 @@ npmList()
 	.catch(err => console.log(err));
 ```
 
-- Async/await with color
-
-  Since Node 8, anything written in Promise can also be written in async/await. Async/await code in the following APIs is very similar to this one, so I won't repeat it.
-
-```js
-async () => {
-	try {
-		let result = await npmList().raw();
-		yourFunction(result);
-	} catch (err) {
-		console.log(err);
-	}
-};
-```
-
-<br/>
+&nbsp;
 
 ### npmRecent
 
@@ -78,7 +125,9 @@ async () => {
 
 List recent global installs - used by `npl -t`
 
-- With ANSI color
+***
+
+#### raw()
 
 ```js
 npmRecent()
@@ -91,7 +140,7 @@ npmRecent()
 // npm-fzf                 11-16 2:22
 ```
 
-- Without ANSI color
+#### rawNoColor()
 
 ```js
 npmRecent()
@@ -101,7 +150,7 @@ npmRecent()
 	.catch(err => console.log(err));
 ```
 
-<br/>
+&nbsp;
 
 ### npmGlobal
 
@@ -109,7 +158,9 @@ npmRecent()
 
 List global installs - used by `npl -g`
 
-- With ANSI color
+***
+
+#### raw()
 
 ```js
 npmGlobal()
@@ -121,7 +172,7 @@ npmGlobal()
 // ├── aerobatic-cli@1.1.4
 ```
 
-- Without ANSI color
+#### rawNoColor()
 
 ```js
 npmGlobal()
@@ -130,7 +181,7 @@ npmGlobal()
 	.catch(err => console.log(err));
 ```
 
-<br/>
+&nbsp;
 
 ### npmScripts
 
@@ -138,7 +189,9 @@ npmGlobal()
 
 Return a list of scripts - used by `npl -s`
 
-- With ANSI color
+***
+
+#### raw()
 
 ```js
 npmScripts()
@@ -151,7 +204,7 @@ npmScripts()
 // commit => git-cz
 ```
 
-- Without ANSI color
+#### rawNoColor()
 
 ```js
 npmScripts()
@@ -160,7 +213,7 @@ npmScripts()
 	.catch(err => console.log(err));
 ```
 
-<br/>
+&nbsp;
 
 ### npmRegistry
 
@@ -168,10 +221,12 @@ npmScripts()
 
 Fetch package dependencies from npm registry - used by `npl module`
 
-- With ANSI color
+***
+
+#### raw()
 
 ```js
-let module = 'express';
+let module = "express";
 npmRegistry(module)
 	.then(i => i.simple().raw())
 	.then(i => yourFunction)
@@ -181,7 +236,7 @@ npmRegistry(module)
 // ├── array-flatten@1.1.1
 ```
 
-- Without ANSI color
+#### rawNoColor()
 
 ```js
 npmRegistry(module)
@@ -190,7 +245,7 @@ npmRegistry(module)
 	.catch(err => console.log(err));
 ```
 
-<br/>
+&nbsp;
 
 ## StringUtil
 
@@ -199,12 +254,11 @@ npmRegistry(module)
 > cleanTagName(str: string)
 
 ```js
-let str = 'surl-cli@semantically-release';
+let str = "surl-cli@semantically-release";
 StringUtil.cleanTagName(str); // 'surl-cli'
 ```
 
-<br/>
-
+&nbsp;
 
 ### getRidOfColors
 
@@ -216,7 +270,7 @@ Especially useful for converting seemingly white text on terminal, which in real
 StringUtil.getRidOfColors(str);
 ```
 
-<br/>
+&nbsp;
 
 ### getRidOfQuotationMarks
 
@@ -226,7 +280,7 @@ StringUtil.getRidOfColors(str);
 StringUtil.getRidOfQuotationMarks(str);
 ```
 
-<br/>
+&nbsp;
 
 ### truncate
 
@@ -239,6 +293,6 @@ StringUtil.getRidOfQuotationMarks(str);
 - truncateMarker: optional, default = true
 
 ```js
-let str = 'surl-cli@semantically-release';
+let str = "surl-cli@semantically-release";
 StringUtil.truncate(str, 8, false); // => 'surl-cli...'
 ```
